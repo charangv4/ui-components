@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Theme Tokens (CSS Custom Properties)
+   Centralizing colors lets the entire component swap themes by toggling
+   a single class on <body>.
+   ========================================================================== */
+:root {
+  --page-bg: #f1f1ef;
+  --frame-bg: #f4f4f2;
+  --track-bg: #6b6b6b;
+  --thumb-bg: linear-gradient(180deg, #fafafa 0%, #f0f0ee 100%);
+  --thumb-text: #181818;
+  --inactive-text: #e8e8e6;
+}
+
+body.dark-mode {
+  --page-bg: #1e1e1e;
+  --frame-bg: #2a2a2a;
+  --track-bg: #141414;
+  --thumb-bg: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
+  --thumb-text: #f3f3f3;
+  --inactive-text: #7a7a7a;
+}
+
+/* ==========================================================================
+   Base Reset & Page Layout
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--page-bg);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.4s ease;
+}
+
+/* ==========================================================================
+   Outer Molded Bezel
+   ========================================================================== */
+.toggle-frame {
+  position: relative;
+  display: inline-block;
+  padding: 3.5px;
+  border-radius: 999px;
+  background: var(--frame-bg);
+  box-shadow:
+    4px 4px 8px rgba(0, 0, 0, 0.08),
+    -3px -3px 7px rgba(255, 255, 255, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.dark-mode .toggle-frame {
+  box-shadow:
+    4px 4px 8px rgba(0, 0, 0, 0.45),
+    -2px -2px 6px rgba(255, 255, 255, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   Accessible Hidden Input
+   Kept in the DOM (instead of display: none) so keyboard focus and screen
+   readers continue to interact with the native checkbox.
+   ========================================================================== */
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* ==========================================================================
+   Recessed Track & Sliding Thumb
+   Geometry: 160px track - 4px horizontal inset (2px each side) = 156px inner
+   width, split evenly into two 78px halves.
+   ========================================================================== */
+.toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 160px;
+  height: 37px;
+  border-radius: 999px;
+  background-color: var(--track-bg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+  transition: background-color 0.4s ease;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 78px;
+  height: 33px;
+  border-radius: 999px;
+  background: var(--thumb-bg);
+  box-shadow:
+    1.5px 2px 5px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.38s cubic-bezier(0.34, 1.25, 0.64, 1),
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+  z-index: 1;
+}
+
+body.dark-mode .toggle-thumb {
+  box-shadow:
+    -1.5px 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(78px);
+}
+
+/* ==========================================================================
+   Labels, Icons & State Colors
+   ========================================================================== */
+.toggle-option {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: color 0.35s ease;
+}
+
+/* Default (Light) state colors */
+.option-light {
+  color: var(--thumb-text);
+}
+
+.option-dark {
+  color: var(--inactive-text);
+}
+
+/* Checked (Dark) state colors */
+.toggle-input:checked + .toggle-track .option-light {
+  color: var(--inactive-text);
+}
+
+.toggle-input:checked + .toggle-track .option-dark {
+  color: var(--thumb-text);
+}
+
+.icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Keyboard Focus Indicator
+   :focus-visible shows the ring for keyboard users without cluttering mouse
+   or touch interactions.
+   ========================================================================== */
+.toggle-input:focus-visible + .toggle-track {
+  outline: 2px solid rgba(107, 107, 107, 0.5);
+  outline-offset: 3px;
+}

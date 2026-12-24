@@ -1,14 +1,32 @@
-/* =========================
-   Theme Toggle Controller
-   ========================= */
-const themeToggle = document.getElementById("theme-toggle");
+(function () {
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
 
-if (themeToggle) {
-  const syncThemeState = () => {
-    document.body.classList.toggle("dark-mode", themeToggle.checked);
-  };
+  // Guard prevents a runtime error if this script is ever loaded on a page without the toggle
+  if (!themeToggle) return;
 
-  // Sync on initial load in case the browser restores checkbox state across reloads
-  syncThemeState();
-  themeToggle.addEventListener("change", syncThemeState);
-}
+  const STORAGE_KEY = "editorial_brief_theme";
+
+  function applyTheme(mode) {
+    root.setAttribute("data-theme", mode);
+    document.body.classList.toggle("dark-mode", mode === "dark");
+    themeToggle.checked = mode === "dark";
+    try {
+      localStorage.setItem(STORAGE_KEY, mode);
+    } catch (e) {}
+  }
+
+  let initialTheme = "light";
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark") {
+      initialTheme = saved;
+    }
+  } catch (e) {}
+
+  applyTheme(initialTheme);
+
+  themeToggle.addEventListener("change", () => {
+    applyTheme(themeToggle.checked ? "dark" : "light");
+  });
+})();

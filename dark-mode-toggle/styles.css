@@ -1,43 +1,23 @@
 /* ==========================================================================
    Theme Tokens (CSS Custom Properties)
-   Centralizing colors lets the entire component swap themes by toggling
-   a single class on <body>.
+   Scoped with --toggle-* prefixes and [data-theme="dark"] so this stylesheet
+   can be linked directly inside any host page without colliding with its tokens.
    ========================================================================== */
 :root {
-  --page-bg: #f1f1ef;
-  --frame-bg: #f4f4f2;
-  --track-bg: #6b6b6b;
-  --thumb-bg: linear-gradient(180deg, #fafafa 0%, #f0f0ee 100%);
-  --thumb-text: #181818;
-  --inactive-text: #e8e8e6;
+  --toggle-frame-bg: #f4f4f2;
+  --toggle-track-bg: #6b6b6b;
+  --toggle-thumb-bg: linear-gradient(180deg, #fafafa 0%, #f0f0ee 100%);
+  --toggle-thumb-text: #181818;
+  --toggle-inactive-text: #e8e8e6;
 }
 
+[data-theme="dark"],
 body.dark-mode {
-  --page-bg: #1e1e1e;
-  --frame-bg: #2a2a2a;
-  --track-bg: #141414;
-  --thumb-bg: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
-  --thumb-text: #f3f3f3;
-  --inactive-text: #7a7a7a;
-}
-
-/* ==========================================================================
-   Base Reset & Page Layout
-   ========================================================================== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--page-bg);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  transition: background-color 0.4s ease;
+  --toggle-frame-bg: #2a2a2a;
+  --toggle-track-bg: #141414;
+  --toggle-thumb-bg: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
+  --toggle-thumb-text: #f3f3f3;
+  --toggle-inactive-text: #7a7a7a;
 }
 
 /* ==========================================================================
@@ -48,7 +28,7 @@ body {
   display: inline-block;
   padding: 3.5px;
   border-radius: 999px;
-  background: var(--frame-bg);
+  background: var(--toggle-frame-bg);
   box-shadow:
     4px 4px 8px rgba(0, 0, 0, 0.08),
     -3px -3px 7px rgba(255, 255, 255, 0.85),
@@ -56,6 +36,7 @@ body {
   transition: background 0.4s ease, box-shadow 0.4s ease;
 }
 
+[data-theme="dark"] .toggle-frame,
 body.dark-mode .toggle-frame {
   box-shadow:
     4px 4px 8px rgba(0, 0, 0, 0.45),
@@ -87,7 +68,7 @@ body.dark-mode .toggle-frame {
   width: 160px;
   height: 37px;
   border-radius: 999px;
-  background-color: var(--track-bg);
+  background-color: var(--toggle-track-bg);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -104,7 +85,7 @@ body.dark-mode .toggle-frame {
   width: 78px;
   height: 33px;
   border-radius: 999px;
-  background: var(--thumb-bg);
+  background: var(--toggle-thumb-bg);
   box-shadow:
     1.5px 2px 5px rgba(0, 0, 0, 0.28),
     inset 0 1px 1px rgba(255, 255, 255, 0.95),
@@ -116,6 +97,7 @@ body.dark-mode .toggle-frame {
   z-index: 1;
 }
 
+[data-theme="dark"] .toggle-thumb,
 body.dark-mode .toggle-thumb {
   box-shadow:
     -1.5px 2px 5px rgba(0, 0, 0, 0.55),
@@ -146,23 +128,23 @@ body.dark-mode .toggle-thumb {
 
 /* Default (Light) state colors */
 .option-light {
-  color: var(--thumb-text);
+  color: var(--toggle-thumb-text);
 }
 
 .option-dark {
-  color: var(--inactive-text);
+  color: var(--toggle-inactive-text);
 }
 
 /* Checked (Dark) state colors */
 .toggle-input:checked + .toggle-track .option-light {
-  color: var(--inactive-text);
+  color: var(--toggle-inactive-text);
 }
 
 .toggle-input:checked + .toggle-track .option-dark {
-  color: var(--thumb-text);
+  color: var(--toggle-thumb-text);
 }
 
-.icon {
+.toggle-option .icon {
   width: 13px;
   height: 13px;
   flex-shrink: 0;

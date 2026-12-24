@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light / Dark Toggle Switch (50% Size)</title>
+  <link rel="stylesheet" href="demo.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- defer ensures the DOM is parsed before script.js queries #theme-toggle -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="toggle-frame">
+    <!-- Hidden native checkbox drives state, keyboard navigation, and screen-reader semantics -->
+    <input
+      type="checkbox"
+      id="theme-toggle"
+      class="toggle-input"
+      aria-label="Toggle Light and Dark Mode"
+    />
+    <label for="theme-toggle" class="toggle-track">
+      <!-- Purely visual sliding pill; hidden from assistive tech -->
+      <span class="toggle-thumb" aria-hidden="true"></span>
+
+      <!-- Light Option -->
+      <span class="toggle-option option-light">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <line x1="12" y1="2.5" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="21.5"></line>
+          <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+          <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+          <line x1="2.5" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="21.5" y2="12"></line>
+          <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+          <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+        </svg>
+        <span>LIGHT</span>
+      </span>
+
+      <!-- Dark Option -->
+      <span class="toggle-option option-dark">
+        <span>DARK</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </span>
+    </label>
+  </div>
+
+</body>
+</html>
